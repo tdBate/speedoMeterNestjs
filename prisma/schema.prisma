@@ -14,8 +14,8 @@ datasource db {
 
 model SpeedingTicket {
   id           Int     @id @default(autoincrement())
-  licencePlate String
+  licensePlate String
   speed        Int
   fine         Int
-  active       Boolean
+  active       Boolean @default(false)
 }
