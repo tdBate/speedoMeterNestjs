@@ -5,7 +5,7 @@ import { UpdateAutokDto } from './dto/update-autok.dto.js';
 
 @Controller('autok')
 export class AutokController {
-  constructor(private readonly autokService: AutokService) {}
+  constructor(private readonly autokService: AutokService) { }
 
   @Post()
   create(@Body() createAutokDto: CreateAutokDto) {
@@ -15,6 +15,11 @@ export class AutokController {
   @Get()
   findAll() {
     return this.autokService.findAll();
+  }
+
+  @Get("active")
+  active() {
+    return this.autokService.getActive();
   }
 
   @Get(':id')

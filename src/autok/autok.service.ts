@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Get, Injectable } from '@nestjs/common';
 import { CreateAutokDto } from './dto/create-autok.dto.js';
 import { UpdateAutokDto } from './dto/update-autok.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -28,5 +28,9 @@ export class AutokService {
 
   remove(id: number) {
     return this.db.speedingTicket.delete({ where: { id } })
+  }
+
+  getActive() {
+    return this.db.speedingTicket.findMany({ where: { active: true } });
   }
 }
